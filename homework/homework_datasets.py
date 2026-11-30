@@ -43,9 +43,7 @@ def read_table(data, sep=","):
     return pd.read_csv(path, sep=sep)
 
 
-# ---------------------------------------------------------------------------
 # Предобработка признаков
-# ---------------------------------------------------------------------------
 class TabularPreprocessor:
     """Превращает таблицу pandas в числовую матрицу.
 
@@ -152,9 +150,7 @@ class TabularPreprocessor:
         return self.fit(df).transform(df)
 
 
-# ---------------------------------------------------------------------------
 # Dataset
-# ---------------------------------------------------------------------------
 class CSVDataset(Dataset):
     """Dataset для табличных данных из CSV (или DataFrame).
 
@@ -283,9 +279,7 @@ class CSVDataset(Dataset):
         return text
 
 
-# ---------------------------------------------------------------------------
 # Разбиение на train / val / test
-# ---------------------------------------------------------------------------
 def split_indices(n, val_size, test_size, seed, labels=None):
     """Случайное разбиение номеров строк. Если заданы labels, доли классов сохраняются (stratify)."""
     if not (0 <= val_size < 1 and 0 < test_size < 1 and val_size + test_size < 1):
@@ -335,9 +329,7 @@ def find_dataset(name):
                             "Положите его в папку data/.")
 
 
-# ---------------------------------------------------------------------------
 # 2.2 Эксперименты на реальных датасетах
-# ---------------------------------------------------------------------------
 REGRESSION_CONFIG = dict(file="Student_Performance.csv", target_column="Performance Index",
                          task="regression")
 CLASSIFICATION_CONFIG = dict(file="titanic.csv", target_column="Survived", task="binary",

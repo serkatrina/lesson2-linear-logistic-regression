@@ -39,9 +39,7 @@ def setup_logging(level=logging.INFO, log_file=None):
                         handlers=handlers, force=True)
 
 
-# ---------------------------------------------------------------------------
 # Модели
-# ---------------------------------------------------------------------------
 class LinearRegressionModel(nn.Module):
     """Линейная регрессия: y = w·x + b."""
 
@@ -132,9 +130,7 @@ def predict(model, X, threshold=0.5):
     return proba.argmax(dim=1)
 
 
-# ---------------------------------------------------------------------------
 # Регуляризация и early stopping
-# ---------------------------------------------------------------------------
 def regularization_penalty(model, l1=0.0, l2=0.0):
     """Штраф регуляризации: l1 * сумма |w| + l2 * сумма w^2.
 
@@ -190,10 +186,7 @@ class EarlyStopping:
             model.load_state_dict(self.best_state)
 
 
-# ---------------------------------------------------------------------------
 # Цикл обучения
-# ---------------------------------------------------------------------------
-@torch.no_grad()
 def evaluate_loss(model, criterion, loader):
     """Средняя потеря модели на всех батчах загрузчика."""
     model.eval()
@@ -494,9 +487,7 @@ def make_loader(X, y, batch_size, seed=0, shuffle=True):
     return DataLoader(TensorDataset(X, y), batch_size=batch_size, shuffle=shuffle, generator=generator)
 
 
-# ---------------------------------------------------------------------------
 # Демонстрации
-# ---------------------------------------------------------------------------
 def demo_regularization():
     """Влияние L1 и L2 на веса: из 20 признаков важны только 3."""
     logger.info("=== Демонстрация регуляризации ===")
